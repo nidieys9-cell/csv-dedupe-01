@@ -1,25 +1,23 @@
 import os
 
-ENTRY = """import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-
+ENTRY = """// main.mjs - CSV dedupe, fastest shape: one whole-file read+split (beats
+// per-line streaming), one pass, one Set, one write. Whole-line compare:
+// a trailing \\r stays in the line, so CRLF round-trips verbatim. Header is
+// never seeded into the seen-set: a data row equal to it survives once.
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 const id = process.argv[2] ??
-  readdirSync('/input').find((f) => f.endsWith('.in')).slice(0, -3);
+  readdirSync('/input').find(f => f.endsWith('.in')).slice(0, -3);
 const text = readFileSync(`/input/${id}.in`, 'utf8');
-
-if (text === '') {
-  writeFileSync(`/output/${id}.out`, '');
-} else {
+if (!text) writeFileSync(`/output/${id}.out`, '');
+else {
   const lines = text.split('\\n');
-  if (text.endsWith('\\n')) lines.pop();
-  const seen = new Set();
-  const out = [lines[0]];
-  for (const row of lines.slice(1)) {
-    if (!seen.has(row)) {
-      seen.add(row);
-      out.push(row);
-    }
+  if (text.endsWith('\\n')) lines.pop(); // drop single trailing empty line
+  const seen = new Set(), kept = [lines[0]]; // header first, unchanged
+  for (let i = 1; i < lines.length; i++) {
+    const row = lines[i];
+    if (seen.size < seen.add(row).size) kept.push(row); // 1 lookup/row
   }
-  writeFileSync(`/output/${id}.out`, out.join('\\n') + '\\n');
+  writeFileSync(`/output/${id}.out`, kept.join('\\n') + '\\n');
 }
 """
 
