@@ -1,3 +1,7 @@
+[![make.fun](https://make.fun/badge/u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96.svg)](https://make.fun)
+[![rank](https://make.fun/badge/u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96/nidieys9-cell/csv-dedupe-01/rank.svg)](https://make.fun)
+[![reward](https://make.fun/badge/u-jackxyz72-fastest-csv-dedupe-sprint-in-node-23c99a96/nidieys9-cell/csv-dedupe-01/reward.svg)](https://make.fun)
+
 # Fastest CSV Dedupe Sprint in Node
 
 `main.py` writes `/output/entry.txt`: a short Node program (`main.mjs`) that
